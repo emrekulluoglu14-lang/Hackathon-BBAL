@@ -85,7 +85,9 @@ Evet, üçü için de açık kaynak var. Yalnız hiçbiri hazır "ilçe tablosu"
 Veri setleri
 • Hava kirliliği: İBB Açık Veri'de "hava" etiketli setler var: istasyon bilgileri ve ölçüm servisi. Bakanlığın Ulusal Hava Kalite İzleme Ağı da istasyon bazında PM10, PM2.5 ve NO₂ veriyor.
 • Isı adası: Hazır bir "ısı adası" veri seti yok. Farkı kendiniz hesaplıyorsunuz: merkez istasyonun sıcaklığı eksi kırsal istasyonun sıcaklığı. Veri MGM'den ya da anahtarsız Open-Meteo'dan alınabilir.
-• Betonlaşma: Copernicus'un Imperviousness Density katmanı Türkiye'yi de kapsıyor. Ancak raster formatında ve indirmek için hesap gerekebiliyor, 5 saatte işlemesi de zor. Daha pratik bir yol var: İBB'deki park ve yeşil alan verisinden kişi başı yeşil alanı hesaplayıp betonlaşmanın tersi olarak kullanmak. Bu bir yaklaşım, sunumda öyle belirtilmeli.
+• Betonlaşma: Copernicus'un Imperviousness Density katmanı Türkiye'yi de kapsıyor. 
+Ancak raster formatında ve indirmek için hesap gerekebiliyor, 5 saatte işlemesi de zor. Daha pratik bir yol var: İBB'deki park ve yeşil alan verisinden kişi başı 
+yeşil alanı hesaplayıp betonlaşmanın tersi olarak kullanmak. Bu bir yaklaşım, sunumda öyle belirtilmeli.
 
 SVG haritalaştırma akışı
 
@@ -128,7 +130,8 @@ Model verisiyle doldurmak (önerilen): hava_indir.py 39 ilçenin tamamı için O
 En yakın istasyonu kullanmak: Basit bir yöntem ama uzak ilçelerde yanıltıcı olabilir. Bu da "tahmini" diye etiketlenmeli.
 Gri bırakmak: Bu ilçeler "veri yok" olarak gösterilir. En dürüst yol bu, ancak harita eksik görünür.
 
-Hangi yolu seçersek seçelim, kural gereği gerçek ölçüm ile tahmin haritada ve sunumda net şekilde ayrılmalı. 1. yol için python hava_indir.py komutunu çalıştırman yeterli.
+Hangi yolu seçersek seçelim, kural gereği gerçek ölçüm ile tahmin haritada ve sunumda net şekilde ayrılmalı.
+1. yol için python hava_indir.py komutunu çalıştırman yeterli.
 
 7. Önemli Prompt'umuz:
 14 adet(Veri kaynakları) dosya ve metin: bunlar veri dosyarı
@@ -186,10 +189,38 @@ Grafik: Gerçek istasyon ölçümleriyle 13 ilçede WHO sınırının kaç günd
 NO₂ sınırı Bahçelievler'de 89 günün 89'unda aşılmış, Şile'de hiç aşılmamış.
 Ek: Grafik 6, app.py 2
 
+11. Önemli Prompt'umuz:
+kişi başına düşen yeşil alanı nasıl yapalım
 
+Amaç: 
+Uygulamaya yeni işlevler katmak
+Cevabı:
+Kod hazır. Eksik olan tek şey, ilçe bazında toplam yeşil alanı veren bir dosya. 
+Nüfus zaten elimizde, bölmeyi uygulama kendisi yapacak: kişi başı yeşil alan = yeşil alan (m²) ÷ nüfus.
+Yapman gerekenler:
+İBB Açık Veri sitesinde "park", "yeşil alan" ya da "aktif yeşil alan" diye ara. İçinde ilçe ve alan (m²) sütunları olan bir veri seti bul.
+Bu dosyayı xlsx ya da csv olarak indir ve hiç değiştirmeden buraya at.
+Ben onu data/yesil_alan_ilce.csv formatına (ilce,yesil_alan_m2) çevirip sana geri gönderirim.
+Bunu da nüfusta yaptığımız gibi sen dosyayı koyduktan sonra çalıştıracağın tek bir komutla bitireceğiz.
+İçinde ilçe başına tek tek park listesi olan bir dosya bulursan da sorun yok, onu ilçe bazında toplarız.
+Uygun bir dosya bulamazsan söyle, yeşil alanı atlarız. Uygulama onsuz da çalışıyor.
 
+12. Önemli Prompt'umuz:
+İklime dirençli bir şehir için geliştireceğimiz uygulamanın amacı, hedef kitlesi, ve üç kullanıcı hikayesi ektedir.
+İstanbul şehri için yapacağımız bu uygulama için amacını ve hizmetini yansıtan, vektörel formatta şık bir logo oluşturabilir misin?
 
-
-
+Amaç: 
+Logoyu oluşturmak
+Cevabı:
+Bu tasarımda:
+- Yeşil çatılar: Binaların çatılarını da sürdürülebilir şehir alanlarına dönüştürme.
+- Ağaçlandırma: Yeşil alanların ve doğal gölgeliklerin artırılması.
+- Gölge yolu: Yayalar için daha serin ve konforlu güzergâhlar oluşturulması.
+- Konum işareti: İklim verileriyle sorunlu bölgelerin tespit edilmesi.
+- Kalkan: İstanbul'u iklim değişikliğinin etkilerine karşı daha dirençli hâle getirme.
+Bence bu seçenek ilk logoya göre uygulamanızın işlevini daha iyi anlatıyor. 
+Özellikle yeşil çatı ve gölge yolu gibi somut çözüm önerilerinin görünür olması, logoyu yalnızca çevre temalı değil, 
+aynı zamanda çözüm odaklı bir teknoloji uygulamasının kimliğine yaklaştırıyor.
+Ek: Logo
 
 
