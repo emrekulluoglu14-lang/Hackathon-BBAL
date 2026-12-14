@@ -131,7 +131,7 @@ Gri bırakmak: Bu ilçeler "veri yok" olarak gösterilir. En dürüst yol bu, an
 Hangi yolu seçersek seçelim, kural gereği gerçek ölçüm ile tahmin haritada ve sunumda net şekilde ayrılmalı. 1. yol için python hava_indir.py komutunu çalıştırman yeterli.
 
 7. Önemli Prompt'umuz:
-14 adet(Veri kaynakları) dosya ve metin: bunla r veri dosyaarı
+14 adet(Veri kaynakları) dosya ve metin: bunlar veri dosyarı
 
 Amaç:
 Veri kaynaklarını sisteme tanıtmak.
@@ -157,7 +157,7 @@ tamam şimdilik sadece sıcaklık ve have kirliliği olan uygulamayı çalışt�
 ne yapmalıyım?
 
 Amaç:
-sıcaklık ve hva kirliliği verilerini test etmek ve hataları bulmak
+sıcaklık ve hava kirliliği verilerini test etmek ve hataları bulmak
 Cevabı:
 VS Code terminalinde, .venv aktifken iklim_kalkani klasöründe sırasıyla şunları yap:
 1. Son gönderdiğim app.py, veri_hazirla.py ve sicaklik_indir.py dosyalarını klasörün ana dizinine koy. 
@@ -169,4 +169,27 @@ SVG'nin assets/istanbul.svg adıyla durduğundan emin ol.
 6. streamlit run app.py komutunu çalıştır. Tarayıcıda uygulama kendiliğinden açılacak.
 Nüfus ve yeşil alan dosyaları olmadığı için bu bileşenler atlanacak, bu normal.
 Herhangi bir adımda hata çıkarsa hata mesajının tamamını buraya yapıştır.
+
+10. Önemli Prompt'umuz:
+bana bir grafik yapabilir misin peki yazılımı yazman bitince
+
+Amaç: 
+Hem Grafik verisi almak hemde yazılımın kalanını almak
+Cevabı:
+Olur. Uygulamadaki değişiklik bitince indirdiğin gerçek istasyon ölçümleriyle sunuma koyabileceğin bir grafik de hazırlayacağım. 
+Grafikte ilçe bazında PM2.5 ortalamaları ve WHO sınırı, varsa sınırın aşıldığı gün sayısı yer alacak.
+İkisi de hazır.
+Uygulama: En üstte toplam iklim risk skoru var. Altında "Hava kirliliği" ve "Sıcaklık" ayrı bölümler halinde duruyor. 
+Kenar çubuğundan haritayı toplam skora, sadece havaya ya da sadece sıcaklığa göre boyatabilirsin. 
+Sıcaklık bölümü, python sicaklik_indir.py komutunu çalıştırdıktan sonra dolacak.
+Grafik: Gerçek istasyon ölçümleriyle 13 ilçede WHO sınırının kaç günde aşıldığını gösteriyor.
+NO₂ sınırı Bahçelievler'de 89 günün 89'unda aşılmış, Şile'de hiç aşılmamış.
+Ek: Grafik 6, app.py 2
+
+
+
+
+
+
+
 
