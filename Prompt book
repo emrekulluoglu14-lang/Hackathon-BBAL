@@ -17,6 +17,7 @@ Tamam, bu 5 kuralı proje talimatlarına ekledim. Bundan sonraki tüm işlerde u
 
 2. Önemli prompt’umuz: 
 görsel: (Github’a yüklü(Görsel 1))üstteki veri seti sayfalarını kullanarak bu projeyi nasıl gerçekleştriebilirim 
+
 Kullanma amacımız:
 Konuyla alakalı veri seti bulmak
 Cevabı:
@@ -39,9 +40,42 @@ Tek ekranlı prototipi yapın: Python + Streamlit ya da HTML/JS ile. SVG'deki il
 
 3. Önemli Prompt'umuz:
 14 adet(Veri kaynakları) dosya ve metin: bunla r veri dosyaarı
+
 Amaç:
 Veri kaynaklarını sisteme tanıtmak.
 Cevabı:
 Veri dosyaları geldi. Şimdi bunları birleştirip ilçe haritası uygulamasını kuruyorum.
 
+4. Önemli Prompt'umuz:
+sana üç tane fikir atacağım:
+Ağaçlandırma ve Yeşil Alan Önceliklendirme Platformu (Belediye & Planlama Odaklı)
+Ne Yapar? Yüzey sıcaklığı yüksek ama yeşil örtüsü düşük "sıcak noktaları" tespit ederek yeni
+ağaçlandırma, cep bahçesi veya yeşil çatı projelerinin en yüksek soğutma etkisini nerede vereceğini 
+belirler.
+Özellikleri: Farklı senaryoların (örneğin belirli caddelere
+ağaç dikimi veya açık renk çatı kaplaması) tahmini sıcaklık düşüşünü simüle eder; vatandaşların da
+"bu sokakta gölge eksik" şeklinde konum bazlı talep girebilmesini sağlar. İklimKalkan: Telefon konumuna 
+göre sıcaklık, yağış, rüzgar ve hava kirliliğini tek bir 0–100 risk skorunda birleştiriyor. 
+Eşikler her ilçenin kendi geçmişine göre, ağırlıklar da profile göre (yaşlı, astımlı, çocuk, açık havada
+çalışan) değişiyor.
+üçüncü de bizim svg harita ısı adası ve hava krililiği fikri. bu üç fikri birleştirecek bir proje nasıl yapabiliriz
 
+amaç: 3 fikrin birleştirilerek ortaya homojen bir proje oluşturma isteği
+cevap:
+Üçünü tek ekranda "İstanbul İklim Kalkanı" adıyla birleştirebilirsiniz. Ortak omurga SVG harita olur, üstüne iki mod eklenir:
+
+1) Harita katmanı (ortak temel): İlçeler 0–100 risk skoruna göre boyanır. Skor = sıcaklık puanı + PM2.5/NO₂ puanı. Veri İBB, MGM ve Open-Meteo'dan gelir.
+
+2) Vatandaş modu (İklimKalkan): Kullanıcı konum vermez, ilçesini haritadan seçer. Ardından genel bir profil seçer: çocuk, 65 yaş üstü, açık havada çalışan ya da hassas grup. 
+Profile göre ağırlıklar değişir ve "bugün öğle saatinde dışarı çıkma" gibi öneriler gösterilir. Sağlık bilgisi sorulmadığı için 8.2ç'ye uyar.
+
+3) Belediye modu (Yeşil Alan Önceliklendirme): Önceliklendirme şöyle yapılır: öncelik = risk skoru × nüfus (TÜİK) ÷ kişi başı yeşil alan (İBB).
+Böylece en çok fayda sağlanacak ilk 5 ilçe sıralanır. "Ağaçlandırma ile tahmini serinleme" gösterilecekse katsayı kaynaklı bir çalışmadan alınmalı ve "tahmini" 
+diye etiketlenmeli. Vatandaş "gölge eksik" talepleri yalnızca kurgusal örnek olarak gösterilmeli.
+
+Minimum Başarı Çıktısı karşılığı:
+• Grafikler: (1) ilçe risk sıralaması, (2) seçilen ilçenin sıcaklık/PM2.5 zaman serisi.
+• Kural mantığı: risk skoru ve öncelik formülü.
+• Tek ekranlı prototip: harita ve mod geçişi.
+
+⚠️ Süreye dikkat: Üç fikir birden 5 saati zorlayabilir. Önerim şu: önce harita ve risk skorunu bitirin (240. dakikaya kadar MVP hazır olsun), vatandaş ve belediye modlarını sonra ekleyin. Uydu yüzey sıcaklığını kapsam dışı bırakın. Görev Kartı hedef kullanıcıyı belirleyince hangi moda ağırlık verileceğine o zaman karar verirsiniz.
