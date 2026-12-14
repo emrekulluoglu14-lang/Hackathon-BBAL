@@ -9,6 +9,7 @@ Her prompt sonrası bu kuralları uygula ve/veya kurallara uyduğundan emin ol:
 2) her hangi bir sentetik veri gerekmedikçe üretme(doğruluğundan emin olamadığın bilgilerde dahil), eğer üretirsende sentetik veri olarak işaretle ve belirt.
 3) kodu yazdıktan sonra en az 3 kere kontrol et ve eğer hata bulursan düzelt tekrar kontrol et, en son tam çalışan kod/sistem'i oluşturduğunda ve DOĞRULUĞUNDA EMİN OLDUĞUNDA bana yolla
 4) Yarışma klavuzuna kesinlikle uygun davran, uymayan içerik bizim ceza almamıza veya diskalifiye edilmemize sebep olabilir sırasıyla tüm kurallara uyup uymadığını yeniden kontrol et uymuyosan sorunu gider, giderdikten sonra tekrar kontrol et, gideremiyosan uyarı mesajıyla belirt bana.
+Ek(Yarışma Şartnamesi)
 
 Kullanma amacımız:
 Yapay zeka’nın istenmeyen sonuçları vermesini olabildiğince engellemek ve/veya azaltmak.
@@ -78,4 +79,32 @@ Minimum Başarı Çıktısı karşılığı:
 • Kural mantığı: risk skoru ve öncelik formülü.
 • Tek ekranlı prototip: harita ve mod geçişi.
 
-⚠️ Süreye dikkat: Üç fikir birden 5 saati zorlayabilir. Önerim şu: önce harita ve risk skorunu bitirin (240. dakikaya kadar MVP hazır olsun), vatandaş ve belediye modlarını sonra ekleyin. Uydu yüzey sıcaklığını kapsam dışı bırakın. Görev Kartı hedef kullanıcıyı belirleyince hangi moda ağırlık verileceğine o zaman karar verirsiniz.
+⚠️ Süreye dikkat: Üç fikir birden 5 saati zorlayabilir. Önerim şu: önce harita ve risk skorunu bitirin
+(240. dakikaya kadar MVP hazır olsun), vatandaş ve belediye modlarını sonra ekleyin. Uydu yüzey sıcaklığını kapsam dışı bırakın.
+Görev Kartı hedef kullanıcıyı belirleyince hangi moda ağırlık verileceğine o zaman karar verirsiniz.
+
+5. Önemli Prompt'umuz:
+tamam. ısı adası, hava kirliliği ve betonlaşma verileri bulunan veri setleri var mı? vaarsa bu veri setlerini kullanarak python, 
+pip, matplotlip, jupyter, streamlib, pandas gibi yazılım kullanarak nasıl bir svg haritalaştırması yapabilirim?
+
+Amaç:
+Svg haritasının yazılımlarla nasıl yapılabilceğini öğrenmek
+Cevabı:
+Evet, üçü için de açık kaynak var. Yalnız hiçbiri hazır "ilçe tablosu" halinde gelmiyor, ilçe bazına sizin indirgemeniz gerekiyor.
+
+Veri setleri
+• Hava kirliliği: İBB Açık Veri'de "hava" etiketli setler var: istasyon bilgileri ve ölçüm servisi. Bakanlığın Ulusal Hava Kalite İzleme Ağı da istasyon bazında PM10, PM2.5 ve NO₂ veriyor.
+• Isı adası: Hazır bir "ısı adası" veri seti yok. Farkı kendiniz hesaplıyorsunuz: merkez istasyonun sıcaklığı eksi kırsal istasyonun sıcaklığı. Veri MGM'den ya da anahtarsız Open-Meteo'dan alınabilir.
+• Betonlaşma: Copernicus'un Imperviousness Density katmanı Türkiye'yi de kapsıyor. Ancak raster formatında ve indirmek için hesap gerekebiliyor, 5 saatte işlemesi de zor. Daha pratik bir yol var: İBB'deki park ve yeşil alan verisinden kişi başı yeşil alanı hesaplayıp betonlaşmanın tersi olarak kullanmak. Bu bir yaklaşım, sunumda öyle belirtilmeli.
+
+SVG haritalaştırma akışı
+
+Jupyter + pandas: CSV'leri okuyun, temizleyin ve ilce, sicaklik_farki, pm25, yesil_alan_kisi tablosunu oluşturun. Her değişkeni 0–100 arasına ölçekleyip ağırlıklı risk skorunu hesaplayın.
+matplotlib: En az 2 grafik çizin: ilçe risk sıralaması ve zaman serisi.
+SVG boyama: SVG'deki her ilçe <path> öğesinin bir id'si ilçe adı olmalı. Python'un xml.etree.ElementTree modülüyle her path'in fill rengini skora göre değiştirin (yeşilden kırmızıya).
+Streamlit: Boyanmış SVG'yi st.components.v1.html ile gösterin. Yanına ilçe seçimi, mod seçimi (vatandaş/belediye) ve grafikleri koyun.
+
+En kritik nokta şu: SVG'deki ilçe id'leri ile CSV'deki ilçe adları birebir eşleşmeli. Türkçe karakter farkları (ör. "Şişli" ve "Sisli") en sık hata kaynağı.
+
+Görev Kartı açıklandıysa söyle, çalışan kodu kurup 3 kez test ettikten sonra sana teslim edeyim.
+
