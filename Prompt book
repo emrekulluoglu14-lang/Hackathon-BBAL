@@ -1,5 +1,3 @@
-https://docs.google.com/document/d/1zPcF0JJ3ivGzGNm3up4REaqR-CCy43P-f7kX4_SwndQ/edit?usp=sharing
-
 Prompt Book
 Doğanın İzinde BBAL
 
@@ -40,14 +38,6 @@ Tek ekranlı prototipi yapın: Python + Streamlit ya da HTML/JS ile. SVG'deki il
 ⚠️ Bir de şu var: Her ilçede istasyon yok. Bu boşluğu en yakın istasyonun verisiyle doldurursanız, bunun tahmin olduğunu sunumda açıkça yazmanız gerekiyor. Kodu Görev Kartı açıklandıktan sonra birlikte yazarız.
 
 3. Önemli Prompt'umuz:
-14 adet(Veri kaynakları) dosya ve metin: bunla r veri dosyaarı
-
-Amaç:
-Veri kaynaklarını sisteme tanıtmak.
-Cevabı:
-Veri dosyaları geldi. Şimdi bunları birleştirip ilçe haritası uygulamasını kuruyorum.
-
-4. Önemli Prompt'umuz:
 sana üç tane fikir atacağım:
 Ağaçlandırma ve Yeşil Alan Önceliklendirme Platformu (Belediye & Planlama Odaklı)
 Ne Yapar? Yüzey sıcaklığı yüksek ama yeşil örtüsü düşük "sıcak noktaları" tespit ederek yeni
@@ -83,7 +73,7 @@ Minimum Başarı Çıktısı karşılığı:
 (240. dakikaya kadar MVP hazır olsun), vatandaş ve belediye modlarını sonra ekleyin. Uydu yüzey sıcaklığını kapsam dışı bırakın.
 Görev Kartı hedef kullanıcıyı belirleyince hangi moda ağırlık verileceğine o zaman karar verirsiniz.
 
-5. Önemli Prompt'umuz:
+4. Önemli Prompt'umuz:
 tamam. ısı adası, hava kirliliği ve betonlaşma verileri bulunan veri setleri var mı? vaarsa bu veri setlerini kullanarak python, 
 pip, matplotlip, jupyter, streamlib, pandas gibi yazılım kullanarak nasıl bir svg haritalaştırması yapabilirim?
 
@@ -108,7 +98,7 @@ En kritik nokta şu: SVG'deki ilçe id'leri ile CSV'deki ilçe adları birebir e
 
 Görev Kartı açıklandıysa söyle, çalışan kodu kurup 3 kez test ettikten sonra sana teslim edeyim.
 
-6. Önemli Prompt'umuz:
+5. Önemli Prompt'umuz:
 veri setlerini sadece istanbul ve ilçelerine bağlı olacak şekilde verebilir misin
 
 Amaç:
@@ -124,7 +114,7 @@ kullanılabileceğini görmek için bakabilirsin. Kodu ise kopyalamayın.
 
 Haritada ilçe sınırları gerekirse İBB'nin GeoJSON setleri var, ama senin SVG'n zaten bu işi görüyor. İndirdikten sonra bak.py çıktısını buraya at.
 
-7. Önemli Prompt'umuz:
+6. Önemli Prompt'umuz:
 bazı ilçeler için yok veri. onlara ne yapabiliriz?
 
 Amaç:
@@ -140,9 +130,33 @@ Gri bırakmak: Bu ilçeler "veri yok" olarak gösterilir. En dürüst yol bu, an
 
 Hangi yolu seçersek seçelim, kural gereği gerçek ölçüm ile tahmin haritada ve sunumda net şekilde ayrılmalı. 1. yol için python hava_indir.py komutunu çalıştırman yeterli.
 
-8. Önemli Prompt'umuz:
-veri setlerini sadece istanbul ve ilçelerine bağlı olacak şekilde verebilir misin
+7. Önemli Prompt'umuz:
+14 adet(Veri kaynakları) dosya ve metin: bunla r veri dosyaarı
 
 Amaç:
-Veri kaynaklarını İstanbul ile sınırlamak.
+Veri kaynaklarını sisteme tanıtmak.
 Cevabı:
+Veri dosyaları geldi. Şimdi bunları birleştirip ilçe haritası uygulamasını kuruyorum.
+
+8. Önemli Prompt'umuz:
+koda şöyle bişey ekle. olmayan şehirleri de
+ekle ama onlarda tahmini skorlar olsun ve istasyon kurulması gerektiğini belirtsin
+
+Amaç:
+Veri kaynağı bulunamayan şehirleride kullanıma sokabilmek
+Cevabı:
+Ekleniyor. İstasyonu olmayan tüm ilçeler, haritada çizili olmayan 9 ilçe de dahil, uygulamada tahmini skorla görünecek. Her birinde "istasyon kurulması önerilir" uyarısı olacak. 
+Haritada şekli olmayan ilçeleri ilçe seçiminde, sıralama grafiğinde ve ayrı bir öneri listesinde göstereceğim.
+İstediğin özellik eklendi. İstasyonu olmayan her ilçe artık "TAHMİNİ" uyarısıyla ve "istasyon kurulması önerilir" notuyla görünüyor. 
+Belediye modunda da istasyon önerilen 26 ilçenin skora göre sıralandığı bir liste var. Haritada şekli olmayan 9 ilçe, haritanın altında renkli kutucuklar olarak gösteriliyor.
+Kullanmak için güncel app.py dosyasını eskisinin yerine koy. Sonra python veri_hazirla.py ve streamlit run app.py komutlarını çalıştır.
+Ek: app.py
+
+9. Önemli Prompt'umuz:
+koda şöyle bişey ekle. olmayan şehirleri de
+ekle ama onlarda tahmini skorlar olsun ve istasyon kurulması gerektiğini belirtsin
+
+Amaç:
+Veri kaynağı bulunamayan şehirleride kullanıma sokabilmek
+Cevabı:
+
