@@ -14,3 +14,25 @@ Kullanma amacımız:
 Yapay zeka’nın istenmeyen sonuçları vermesini olabildiğince engellemek ve/veya azaltmak.
 Cevabı:
 Tamam, bu 5 kuralı proje talimatlarına ekledim. Bundan sonraki tüm işlerde uygulanacaklar.
+
+2. Önemli prompt’umuz: 
+görsel: (Github’a yüklü(Görsel 1))üstteki veri seti sayfalarını kullanarak bu projeyi nasıl gerçekleştriebilirim 
+Kullanma amacımız:
+Konuyla alakalı veri seti bulmak
+Cevabı:
+Bu listeden projeye en çok yarayacaklar şunlar:
+Ana veri kaynakları
+• İBB Açık Veri (data.ibb.gov.tr): Projenin temeli bu olur. Portalda "hava kalitesi" diye aratıp istasyon ölçümlerini (PM10, PM2.5, NO₂) ve istasyon konumlarını CSV olarak indirin. Yeşil alan veya park verisi varsa onu da alın. İstasyonları SVG'deki ilçelerle eşleştirirsiniz.
+• MGM (mgm.gov.tr): İstanbul istasyonlarının sıcaklık istatistikleri buradan alınır. Örneğin Kumköy, Florya ve Göztepe gibi kıyı, kırsal ve merkez istasyonları karşılaştırarak ısı adası farkını bulursunuz. İndirilebilir ham veri sınırlı olabilir, o zaman tabloları elle CSV'ye geçirin ve kaynağını yazın.
+• TÜİK (data.tuik.gov.tr): İlçe nüfusu. Bunu "kaç kişi etkileniyor" hesabında kullanırsınız.
+• UNFCCC: Sunumdaki COP31 bağlamı ve atıflar için.
+Kaggle hesap istediği için ona gerek yok. Hugging Face, EPİAŞ ve FAOSTAT bu konuyla pek ilgili değil.
+300 dakikalık plan
+• Faz 1 (60 dk): Görev Kartına göre hedef kullanıcıyı netleştirin. Verileri indirip tek bir ilce_veri.csv dosyasında toplayın (ilçe, sıcaklık, PM2.5, nüfus).
+• Faz 2 (180 dk):
+Veriyi temizleyin: eksik değerleri ve birimleri düzeltin.
+Grafikleri çizin: (1) merkez ve kırsal sıcaklık farkı, (2) ilçe bazında PM2.5 sıralaması.
+Risk skorunu kurun: ısı puanı + kirlilik puanı. PM2.5 eşiği WHO kılavuzundan alınır.
+Tek ekranlı prototipi yapın: Python + Streamlit ya da HTML/JS ile. SVG'deki ilçeler skora göre boyanır, tıklanınca öneri paneli açılır.
+• Faz 3 (60 dk): Sunum, Prompt Book (en az 5 prompt), YZ Kullanım Beyanı ve Veri Kaynakları Listesi.
+⚠️ Bir de şu var: Her ilçede istasyon yok. Bu boşluğu en yakın istasyonun verisiyle doldurursanız, bunun tahmin olduğunu sunumda açıkça yazmanız gerekiyor. Kodu Görev Kartı açıklandıktan sonra birlikte yazarız.
