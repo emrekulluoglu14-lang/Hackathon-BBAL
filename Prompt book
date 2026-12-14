@@ -36,3 +36,12 @@ Risk skorunu kurun: ısı puanı + kirlilik puanı. PM2.5 eşiği WHO kılavuzun
 Tek ekranlı prototipi yapın: Python + Streamlit ya da HTML/JS ile. SVG'deki ilçeler skora göre boyanır, tıklanınca öneri paneli açılır.
 • Faz 3 (60 dk): Sunum, Prompt Book (en az 5 prompt), YZ Kullanım Beyanı ve Veri Kaynakları Listesi.
 ⚠️ Bir de şu var: Her ilçede istasyon yok. Bu boşluğu en yakın istasyonun verisiyle doldurursanız, bunun tahmin olduğunu sunumda açıkça yazmanız gerekiyor. Kodu Görev Kartı açıklandıktan sonra birlikte yazarız.
+
+3. Önemli Prompt'umuz:
+14 adet(Veri kaynakları) dosya ve metin: bunla r veri dosyaarı
+Amaç:
+Veri kaynaklarını sisteme tanıtmak.
+Cevabı:
+Veri dosyaları geldi. Şimdi bunları birleştirip ilçe haritası uygulamasını kuruyorum.
+
+
