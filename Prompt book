@@ -108,3 +108,19 @@ En kritik nokta şu: SVG'deki ilçe id'leri ile CSV'deki ilçe adları birebir e
 
 Görev Kartı açıklandıysa söyle, çalışan kodu kurup 3 kez test ettikten sonra sana teslim edeyim.
 
+6. Önemli Prompt'umuz:
+veri setlerini sadece istanbul ve ilçelerine bağlı olacak şekilde verebilir misin
+
+Amaç:
+Veri kaynaklarını İstanbul ile sınırlamak.
+Cevabı:
+Bu ortamdan İBB portalına doğrudan erişemedim. O yüzden tek tek dosya linki veremiyorum, ama yalnızca İstanbul ve ilçelerini kapsayan kaynakları şöyle bulabilirsin:
+
+• Hava kalitesi (İstanbul istasyonları): İBB "hava" etiketli setler. İstasyon bilgileri setinde ilçe ya da koordinat bilgisi bulunuyor.
+• Park ve yeşil alan (ilçe bazlı): İBB'de "park" araması ve Çevre grubu. İlçe sütunu olan seti seç. Bu setle ilçe bazlı analiz yapılmış örnek bir çalışma da var, hangi setin 
+kullanılabileceğini görmek için bakabilirsin. Kodu ise kopyalamayın.
+• İlçe nüfusu: data.tuik.gov.tr adresinde "Adrese Dayalı Nüfus Kayıt Sistemi" sonuçlarını aç. İl olarak İstanbul, düzey olarak ilçe seç ve CSV ya da Excel olarak indir.
+• Sıcaklık ve ısı adası (39 ilçe): Bunu indirmene gerek yok. Kod, her ilçenin merkez koordinatıyla Open-Meteo'dan veriyi otomatik çekecek.
+
+Haritada ilçe sınırları gerekirse İBB'nin GeoJSON setleri var, ama senin SVG'n zaten bu işi görüyor. İndirdikten sonra bak.py çıktısını buraya at.
+
