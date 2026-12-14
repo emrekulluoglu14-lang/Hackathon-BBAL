@@ -150,13 +150,23 @@ Haritada şekli olmayan ilçeleri ilçe seçiminde, sıralama grafiğinde ve ayr
 İstediğin özellik eklendi. İstasyonu olmayan her ilçe artık "TAHMİNİ" uyarısıyla ve "istasyon kurulması önerilir" notuyla görünüyor. 
 Belediye modunda da istasyon önerilen 26 ilçenin skora göre sıralandığı bir liste var. Haritada şekli olmayan 9 ilçe, haritanın altında renkli kutucuklar olarak gösteriliyor.
 Kullanmak için güncel app.py dosyasını eskisinin yerine koy. Sonra python veri_hazirla.py ve streamlit run app.py komutlarını çalıştır.
-Ek: app.py
+Ek: app.py 1
 
 9. Önemli Prompt'umuz:
-koda şöyle bişey ekle. olmayan şehirleri de
-ekle ama onlarda tahmini skorlar olsun ve istasyon kurulması gerektiğini belirtsin
+tamam şimdilik sadece sıcaklık ve have kirliliği olan uygulamayı çalıştırıp test edeceğim.
+ne yapmalıyım?
 
 Amaç:
-Veri kaynağı bulunamayan şehirleride kullanıma sokabilmek
+sıcaklık ve hva kirliliği verilerini test etmek ve hataları bulmak
 Cevabı:
+VS Code terminalinde, .venv aktifken iklim_kalkani klasöründe sırasıyla şunları yap:
+1. Son gönderdiğim app.py, veri_hazirla.py ve sicaklik_indir.py dosyalarını klasörün ana dizinine koy. 
+SVG'nin assets/istanbul.svg adıyla durduğundan emin ol.
+2. pip install openpyxl requests komutunu çalıştır.
+3. python hava_indir.py komutunu çalıştır. Daha önce çalıştırdıysan bu adımı atlayabilirsin.
+4. python sicaklik_indir.py komutunu çalıştır.
+5. python veri_hazirla.py komutunu çalıştır.
+6. streamlit run app.py komutunu çalıştır. Tarayıcıda uygulama kendiliğinden açılacak.
+Nüfus ve yeşil alan dosyaları olmadığı için bu bileşenler atlanacak, bu normal.
+Herhangi bir adımda hata çıkarsa hata mesajının tamamını buraya yapıştır.
 
