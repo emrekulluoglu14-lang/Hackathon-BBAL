@@ -124,3 +124,25 @@ kullanılabileceğini görmek için bakabilirsin. Kodu ise kopyalamayın.
 
 Haritada ilçe sınırları gerekirse İBB'nin GeoJSON setleri var, ama senin SVG'n zaten bu işi görüyor. İndirdikten sonra bak.py çıktısını buraya at.
 
+7. Önemli Prompt'umuz:
+bazı ilçeler için yok veri. onlara ne yapabiliriz?
+
+Amaç:
+Veri olmayan ilçelere sisteme yansıtabileceğimiz sayısal değer bulma yöntemi araştırması
+Cevabı:
+Bunun için üç yol var. Önerim 1. yol:
+
+Model verisiyle doldurmak (önerilen): hava_indir.py 39 ilçenin tamamı için Open-Meteo/CAMS tahminini çekiyor. 
+İstasyonu olan ilçelerde gerçek ölçümü kullanırız, olmayanlarda model verisini. Haritada bu ilçeler taralı ya da "tahmini" etiketli görünür. 
+Ölçüm olan ilçelerde modeli ölçümle karşılaştırıp ne kadar tuttuğunu da gösterebiliriz, bu jüri için güçlü bir nokta olur.
+En yakın istasyonu kullanmak: Basit bir yöntem ama uzak ilçelerde yanıltıcı olabilir. Bu da "tahmini" diye etiketlenmeli.
+Gri bırakmak: Bu ilçeler "veri yok" olarak gösterilir. En dürüst yol bu, ancak harita eksik görünür.
+
+Hangi yolu seçersek seçelim, kural gereği gerçek ölçüm ile tahmin haritada ve sunumda net şekilde ayrılmalı. 1. yol için python hava_indir.py komutunu çalıştırman yeterli.
+
+8. Önemli Prompt'umuz:
+veri setlerini sadece istanbul ve ilçelerine bağlı olacak şekilde verebilir misin
+
+Amaç:
+Veri kaynaklarını İstanbul ile sınırlamak.
+Cevabı:
